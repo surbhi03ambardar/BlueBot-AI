@@ -1,0 +1,64 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>BlueBot AI</title>
+
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='style.css') }}">
+</head>
+
+<body>
+
+    <h1>BlueBot AI</h1>
+
+    <p>Your Intelligent AI-Powered Study Assistant</p>
+
+    <br>
+
+    <form action="/upload" method="POST" enctype="multipart/form-data">
+
+        <input type="file" name="pdf">
+
+        <br><br>
+
+        <button type="submit">
+            Upload PDF
+        </button>
+
+    </form>
+
+    <br><br>
+
+    <form action="/ask" method="POST">
+
+        <input type="text"
+               name="question"
+               placeholder="Ask a question from your PDF"
+               style="width:400px;">
+
+        <br><br>
+
+        <button type="submit">
+            Ask BlueBot
+        </button>
+
+    </form>
+
+    <br><br>
+
+    {% if answer %}
+
+    <h2>Answer</h2>
+
+    <div class="answer-box">
+
+        {{ answer }}
+
+    </div>
+
+    {% endif %}
+
+</body>
+
+</html>
